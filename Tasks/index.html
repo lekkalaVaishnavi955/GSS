@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            background-color: black;
+            color: white;
+        }
+        .logo span{
+            color: gold;
+        }
+        .nav{
+            display: flex;
+            padding-top: 2rem;
+            gap:2rem;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+           
+        }
+        .menu{
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap:1rem;
+            color:rgb(211, 199, 199);
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+        li:hover{
+            color:white;
+        }
+        .underline{
+            display: block;
+            text-align: center;
+            border:1px solid white;
+        }
+        .hero-section{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100vh;
+            gap:3rem;
+            background-color: rgb(4, 4, 32);
+            flex-wrap: wrap;
+            padding: 2rem 1rem;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+            padding-left: 2rem;
+            flex: 1 1 300px;
+            min-width: 250px;
+        }
+        button{
+            padding: 1rem;
+            background-color: gold;
+            border: none;
+            font-weight: bold;
+            border-radius: 1rem;
+            cursor: pointer;
+            max-width: 200px;
+        }
+        .content>h1{
+            font-size: 2rem;
+        }
+        .image{
+            flex: 1 1 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 200px;
+            padding: 2rem;
+        }
+        .image img{
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+        button:hover{
+            background-color: hsl(41, 100%, 60%);
+        }
+
+        @media (max-width: 900px) {
+            .hero-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+                min-height: unset;
+            }
+            .content, .image {
+                padding-left: 0;
+                padding-right: 0;
+                width: 100%;
+            }
+            .image {
+                justify-content: flex-start;
+                padding: 1rem 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding-top: 1rem;
+            }
+            .menu {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            .hero-section {
+                padding: 1rem 0.5rem;
+            }
+            .content>h1 {
+                font-size: 1.5rem;
+            }
+            button {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="logo">
+            <h2>About<span>Me.</span></h2>
+        </div>
+        <div>
+            <ul class="menu"> 
+                <li onclick="window.location.href='index.html'">HOME<div class="underline"></div></li>
+                <li onclick="window.location.href='about.html'">ABOUT<div class="underline"></div></li>
+                <li>RESUME<div class="underline"></div></li>
+                <li onclick="window.location.href='contact.html'">CONTACT<div class="underline"></div></li>
+            </ul>
+        </div>
+    </header>
+    <section class="hero-section">
+        <div class="content">
+            <p>Hello, Welcome</p>
+            <h1>I am Vaishnavi</h1>
+            <p>I am recently graduated in the department of computer sceince and engineering in RGUKT , RK VALLEY
+                Currently working in GSS company as JUNIOR WEB DEVELOPER</p>
+            <button>Contact US</button>
+        </div>
+        <div class="image">
+            <img src="portfolio.png" alt="Portfolio">
+        </div>
+    </section>
+    <script >
+        console.log(document.querySelectorAll("li"))
+        console.log(document.querySelectorAll(".underline"))
+        document.querySelectorAll("li").forEach((li,i)=>{
+            li.addEventListener("mouseover",()=>{
+                const underline = document.querySelectorAll(".underline");
+                    console.log(underline , "mouseover");
+                    console.log(underline[i].style.display)
+                    if(underline[i].style.display=="none"){
+                            underline[i].style.display=="block"
+                    }else{
+                            underline[i].style.display=="none";
+                    }
+               
+            })
+        })
+    </script>
+</body>
+</html>

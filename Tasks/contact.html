@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+         
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;  
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            width: 100%;
+            background-color: rgb(37, 37, 37);
+            padding: 1rem;
+            margin: 1rem 2rem;
+            border-radius: 2rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+            box-shadow: 0 0 2px white;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 2rem;
+            border-radius: 1rem;
+            background-color: #1c1c1c;  
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            width: 300px;
+        }
+
+        label{
+            font-size:1rem;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        input{
+            padding: 0.8rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        input:focus {
+            outline: 2px solid #4da6ff;
+        }
+
+        .submit button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #4da6ff;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .submit button:hover {
+            background: #1e90ff;
+        }
+        
+
+
+    </style>
+</head>
+<body>
+    <h1>Contact Page</h1>
+    <div class="form">
+        <div>
+             <label for="name">Name:</label>
+            <input type="text" name="name" id="name" placeholder="enter your name" required>
+        </div>
+        <div>
+            <label for="mail">Email:</label>
+            <input type="Email" name="email" id="email" placeholder="enter your email" required>
+        </div>
+        <div>
+            <label for="number">Ph No:</label>
+            <input type="tel" name="number" id="number" placeholder="enter your number" required>
+        </div>
+        <div class="submit"><button onclick="getFormmdata()">Submit</button></div>
+           
+          
+           
+            
+    </div>
+    <script>
+        function getFormmdata(){
+            alert("submit the form details")
+            const name=document.getElementById("name").value.trim();
+            const email=document.getElementById("email").value.trim();
+            const number=document.getElementById("number").value.trim();
+
+            console.log("User Name is :" , name.length>0?name:"guest")
+            console.log("User Email is :" , email.length>0?email:"guest@gmail.com")
+            console.log("User Phone number is :" , number.length>0?number:1234567890);
+            document.getElementById("name").value ="";
+            document.getElementById("email").value="";
+            document.getElementById("number").value="";
+
+
+        }
+
+    </script>
+</body>
+</html>
