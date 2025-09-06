@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <button id="colorButton">Click to change the color</button>
+        <p id="myParagraph">This is a paragraph</p>
+    </div>
+    <script>
+      let count=0;
+        const colors = ["red", "green", "blue", "red"]; // color sequence
+        const para = document.getElementById("myParagraph");
+        document.getElementById("colorButton").addEventListener("click",(e)=>{
+            
+        para.style.color = colors[count]; // set color based on count
+            count++;                         // move to next color
+            if (count >= colors.length) {    // reset count after last color
+                count = 0;
+            }
+          
+        })
+       
+    </script>
+    
+</body>
+</html>

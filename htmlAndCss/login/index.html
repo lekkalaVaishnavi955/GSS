@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      width: 380px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+    h2 span {
+        background: linear-gradient(blue , rgb(4, 4, 37));
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip:text;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 0.95rem;
+    }
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+    .options a {
+      text-decoration: none;
+      color: #4f46e5;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #333;
+    }
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      background: #4f46e5;
+      color: #fff;
+    }
+    .btn:before {
+      content: "🔒 ";
+      position: relative;
+      left:-40%;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 1rem 0;
+      color: #777;
+      font-size: 0.85rem;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+    .divider span {
+      margin: 0 10px;
+    }
+    .socials {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .socials button {
+      flex: 1;
+      padding: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .socials button:hover {
+      background: #f0f0f0;
+    }
+    .footer {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .footer a {
+      text-decoration: none;
+      color: #4f46e5;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sign in to <span>GSS</span></h2>
+    <form>
+      <div class="form-group">
+        <label>Email address / Username</label>
+        <input type="text" placeholder="Enter email or username"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter password"/>
+      </div>
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox"/> Remember me
+        </label>
+        <a href="#">Forgot your password?</a>
+      </div>
+      <button class="btn">Sign in</button>
+    </form>
+    <div class="divider"><span>Or continue with</span></div>
+    <div class="socials">
+      <button>G</button>
+      <button>🐙</button>
+    </div>
+    <div class="footer">
+      Don't have an account? <a href="#">Create Account</a>
+        </div>
+  </div>
+</body>
+</html>

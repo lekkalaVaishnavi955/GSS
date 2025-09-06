@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Header</title>
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: sans-serif;
+    }
+
+    .cover-photo {
+      background-image: url("coverImage.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      width: 100%;
+      height: 150px;
+    }
+
+    
+    .profile-info {
+      display: flex;
+      align-items: center;         
+      padding: 20px;
+      background: #fff;
+      gap:2px;               
+    }
+
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      margin-top: -4rem;           
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .profile-icons button {
+      padding: 6px 14px;
+      margin-left: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+    }
+   
+    .profile-icons button:hover {
+      background: #f3f4f6;
+    }
+    @media (max-width: 600px) {
+      .profile-info {
+        flex-direction: column;       
+        align-items: flex-start; 
+      }
+
+      .content {
+        width: 100%;
+        flex-direction: column;    
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .profile-icons {
+        width: 100%;
+        display: flex;
+        flex-direction: column;      
+        gap: 10px;
+      }
+
+      .profile-icons button {
+        width: 100%;        
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="cover-photo"></div>
+    <div class="profile-info">
+      <img src="profile.webp" alt="Profile Picture" class="profile-pic" />
+      <div class="content">
+        <h2>Ricardo Cooper</h2>
+        <div class="profile-icons">
+          <button>
+            <svg xmlns="http://www.w3.org/2000/svg" 
+                width="20" height="20" fill="currentColor" 
+                viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 
+                    2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 
+                    4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>Message</button>
+          <button><svg xmlns="http://www.w3.org/2000/svg" 
+                width="20" height="20" fill="currentColor" 
+                viewBox="0 0 24 24">
+                <path d="M6.54 5.08 8.13 4a1 1 0 0 1 1.49.35l1.4 
+                    2.49a1 1 0 0 1-.23 1.26l-1.12.91a11.05 
+                    11.05 0 0 0 4.95 4.95l.91-1.12a1 1 0 0 
+                    1 1.26-.23l2.49 1.4a1 1 0 0 1 .35 
+                    1.49l-1.08 1.59a2 2 0 0 1-2.19.83c-2.7-.63-5.15-2.14-7.19-4.19-2.05-2.05-3.56-4.5-4.19-7.19a2 2 0 0 1 
+                    .83-2.19z"/>
+            </svg>Call</button>
+        </div>
+      </div>
+    </div>
+  </header>
+</body>
+</html>

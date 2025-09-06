@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+            background-color:rgb(233, 228, 228);
+        }
+        .stat-container{
+            display: flex;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .stat-card{
+            flex: 1;
+            background-color: white;
+            padding:1rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+        }
+        h6{
+            margin-left: 1rem;
+            font-size: 1rem;
+            color: rgb(61, 54, 54);
+        }
+        .stat-title{
+            font-weight: 400;
+        }
+          .stat-details{
+        display: flex;
+        justify-content: space-between; /* push percentage to the right */
+        align-items: center;
+        gap: 1rem;
+    }
+        .span1{
+            font-size: 2rem;
+            font-weight: bold;
+            color: purple;
+
+        }
+        .span2{
+            color: rgb(112, 112, 112);
+        }
+        .span3{
+            background-color: rgb(72, 187, 120); /* nice green */
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+        @media (max-width:800px) {
+            .stat-container{
+                flex-direction: column;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <h6>Last 30 days</h6>
+    <div class="stat-container">
+        <div class="stat-card">
+            <h4 class="stat-title">Total Subscribers</h4>
+            <div class="stat-details">
+            <div>
+                <span class="span1">71,897</span>
+                <span class="span2">from 70,946</span>
+            </div>
+            <span class="span3">12%</span>
+        </div>
+        </div>
+        <div class="stat-card">
+            <h4 class="stat-title">Avg. Open Rate</h4>
+           <div class="stat-details">
+            <div>
+                <span class="span1">71,897</span>
+                <span class="span2">from 70,946</span>
+            </div>
+            <span class="span3">12%</span>
+        </div>
+        </div>
+        <div class="stat-card">
+            <h4 class="stat-title">Avg. Click Rate</h4>
+            <div class="stat-details">
+            <div>
+                <span class="span1">71,897</span>
+                <span class="span2">from 70,946</span>
+            </div>
+            <span class="span3">12%</span>
+        </div>
+        </div>
+    </div>
+</body>
+</html>
