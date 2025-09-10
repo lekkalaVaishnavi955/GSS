@@ -1,9 +1,9 @@
 import React from 'react'
-import Button from './Button'
+import FormNew from './form/FormNew'
 
 function App() {
   return (
-   <Button/>
+    <FormNew/>
   )
 }
 

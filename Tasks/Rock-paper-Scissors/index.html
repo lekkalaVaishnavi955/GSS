@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background:linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        h1{
+            font-size: 3rem;
+        }
+        .options{
+            display: flex;
+            gap:1rem;
+            margin-bottom: 1rem;
+            
+        }
+        button{
+            border:none;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            transition:transform 0.2s, background 1s;
+            cursor: pointer;
+
+        }
+        button:hover{
+            transform: scale(1.1);
+            background: #f3f2f2;
+        }
+        #result{
+            font-size: 2rem;
+            font-weight: bold;
+            
+        }
+        .score-board{
+            display: flex;
+            gap:1rem;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        #restart-game{
+            font-size: 1.5rem;
+            padding: 1rem 2rem;
+            color: white;
+            background-color: red;
+            transition: background 0.5s;
+        }
+        #restart-game:hover{
+            background-color: hsl(0, 90%, 50%);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rock Paper Scissors</h1>
+    <div class="options">
+        <button onclick="play('rock')">🪨 Rock</button>
+        <button onclick="play('paper')">📄 Paper</button>
+        <button onclick="play('scissors')">✂️ Scissors</button>
+    </div>
+    <p id="result">Make your move!</p>
+    <div class="score-board">
+        <div>Player Score: <span id="player">0</span></div>
+        <div>Computer Score: <span id="computer">0</span></div>
+    </div>
+    <button id="restart-game">Restart Game</button>
+    <script>
+        let choices =['rock' , 'paper' , 'scissors'];
+        let result = document.getElementById("result");
+        let playerScore=0;
+        let computerScore=0;
+        let player = document.getElementById("player");
+        let computer = document.getElementById("computer");
+        function play(playerChoice){
+            let computerChoice =choices[Math.floor(Math.random()*3)];
+            if(computerChoice == playerChoice){
+                result.textContent =`It's tie! Both choosed ${playerChoice}`;
+            }
+            else if((playerChoice=='rock'&& computerChoice =="scissors") 
+                    || (playerChoice=='paper'&& computerChoice =="rock")
+                || (playerChoice=='scissors'&& computerChoice =="paper")){
+                 result.textContent =`You Win! you have choosed ${playerChoice} and Computer Choosed ${computerChoice}`;
+                 playerScore++;
+                 player.textContent = playerScore
+            }else{
+                result.textContent =`You Lose! you have choosed ${playerChoice} and Computer Choosed ${computerChoice}`;
+                computerScore++;
+                computer.textContent = computerScore
+
+            }
+        }
+        document.getElementById("restart-game").addEventListener("click" , ()=>{
+            playerScore =0;
+            computerScore =0;
+            player.textContent = 0;
+            computer.textContent = 0;
+            result.textContent ="Make your move!"
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <title>Flip Card Match Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        #scoreboard {
+            display: flex;
+            justify-content: space-between;
+            width:400px;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        #game-board {
+            display: grid;
+            grid-template-columns: repeat(8, 70px);
+            grid-template-rows: repeat(4, 100px);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            width: 70px;
+            height: 100px;
+            perspective: 600px;
+            cursor: pointer;
+        }
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .card-front {
+            background: #1976d2;
+            color: #1976d2;
+        }
+        .card-back {
+            background: #fff;
+            color: #1976d2;
+            transform: rotateY(180deg);
+            font-weight: bold;
+            font-size: 2.2em;
+        }
+        .player-score {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #e3e3e3;
+            margin: 0 8px;
+            min-width: 170px;
+        }
+        .active-player {
+            background: #1976d2;
+            color: #fff;
+            font-weight: bold;
+        }
+        button {
+            border: none;
+            padding: 10px 24px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            background-color: #1976d2;
+            color: white;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #12509c;
+        }
+        @media (max-width: 900px) {
+            #game-board {
+                grid-template-columns: repeat(4, 60px);
+                grid-template-rows: repeat(8, 70px);
+            }
+           
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Flip Card Match Game</h1>
+        <div id="scoreboard">
+            <div id="player1" class="player-score active-player">Player 1 Score: <span id="score1">0</span> Moves: <span id="move1">0</span></div>
+            <div id="player2" class="player-score">Player 2 Score: <span id="score2">0</span> Moves: <span id="move2">0</span></div>
+        </div>
+        <div id="game-board"></div>
+        <button id="restart">Restart Game</button>
+    </div>
+    <script>
+        const symbols = ['A', 'B', 'C', 'D'];
+        let cards = [];
+        let firstCard = null, secondCard = null;
+        let lockBoard = false;
+        let scores = [0, 0];
+        let currentPlayer = 0;
+        let matchedPairs = 0;
+        let moves = [0, 0];
+
+        const board = document.getElementById('game-board');
+        const score1 = document.getElementById('score1');
+        const score2 = document.getElementById('score2');
+        const move1 = document.getElementById('move1');
+        const move2 = document.getElementById('move2');
+        const player1Div = document.getElementById('player1');
+        const player2Div = document.getElementById('player2');
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createBoard() {
+            cards = [];
+            for (let s of symbols) {
+                for (let i = 0; i < 8; i++) {
+                    cards.push(s);
+                }
+            }
+            shuffle(cards);
+
+            board.innerHTML = '';
+            cards.forEach((symbol, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = i;
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-face card-front"></div>
+                        <div class="card-face card-back">${symbol}</div>
+                    </div>
+                `;
+                card.addEventListener('click', handleCardClick);
+                board.appendChild(card);
+            });
+        }
+
+        function handleCardClick(e) {
+            if (lockBoard) return;
+            const card = e.currentTarget;
+            if (card.classList.contains('flipped')) return;
+
+            moves[currentPlayer]++;
+            updateMoves(currentPlayer);
+
+            card.classList.add('flipped');
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+            secondCard = card;
+            lockBoard = true;
+
+            if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+                scores[currentPlayer]++;
+                matchedPairs++;
+                setTimeout(() => {
+                    resetTurn();
+                    updateScore();
+                    if (matchedPairs === 16) {
+                        setTimeout(showWinner, 400);
+                    }
+                }, 600);
+            } else {
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    resetTurn();
+                    switchPlayer();
+                }, 1000);
+            }
+        }
+
+        function resetTurn() {
+            [firstCard, secondCard] = [null, null];
+            lockBoard = false;
+        }
+
+        function updateMoves(i) {
+            if (i === 0) {
+                move1.textContent = moves[0];
+            } else {
+                move2.textContent = moves[1];
+            }
+        }
+
+        function updateScore() {
+            score1.textContent = scores[0];
+            score2.textContent = scores[1];
+            player1Div.classList.toggle('active-player', currentPlayer === 0);
+            player2Div.classList.toggle('active-player', currentPlayer === 1);
+        }
+
+        function switchPlayer() {
+            currentPlayer = currentPlayer === 0 ? 1 : 0;
+            updateScore();
+        }
+
+        function showWinner() {
+            let msg = '';
+            if (scores[0] > scores[1]) msg = 'Player 1 Wins!';
+            else if (scores[1] > scores[0]) msg = 'Player 2 Wins!';
+            else msg = "It a tie!";
+            alert(msg);
+        }
+
+        document.getElementById('restart').addEventListener('click', () => {
+            scores = [0, 0];
+            moves = [0, 0];
+            currentPlayer = 0;
+            matchedPairs = 0;
+            updateScore();
+            move1.textContent = '0';
+            move2.textContent = '0';
+            createBoard();
+        });
+
+        createBoard();
+        updateScore();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Now</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header-container">
+    <div class="top-row">
+      <div class="logo">
+        <img src="./images/logo.svg" alt="Weather Now logo" class="logo-img">
+      </div>
+
+      <div id="units-control">
+        <button id="units-btn" aria-haspopup="listbox" aria-expanded="false">
+          <img src="./images/icon-units.svg" alt="" /> Units <img src="./images/icon-dropdown.svg">
+        </button>
+        <ul id="units-list" class="units-list hidden" role="listbox">
+          <li data-system="metric">Celsius</li>
+          <li data-system="imperial">Fahrenheit</li>
+        </ul>
+      </div>
+    </div>
+
+    <h1 class="page-title">How's the sky looking today?</h1>
+  </header>
+
+  <!-- Search area -->
+  <section class="search-area" aria-label="Search">
+    <div class="search-box" role="search">
+      <img src="./images/icon-search.svg" alt="" />
+      <input id="search-input" type="search" placeholder="Search for a place..." aria-label="Search location" />
+    </div>
+    <button class="cta-btn" id="search-btn" aria-label="Search">Search</button>
+  </section>
+
+  <!-- Global spinner -->
+  <div id="global-spinner" class="dot-spinner hidden" aria-hidden="true" role="status">
+    <span class="sr-only">Loading…</span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Main layout -->
+  <main class="main-container">
+    <!-- Left column -->
+    <section class="weather-container">
+      <article class="weather-card" id="weather-card" aria-live="polite">
+        <div id="weather-info" class="weather-info">
+          <div class="info-left">
+            <div class="location" id="location">Berlin, Germany</div>
+            <div class="date" id="date">Tuesday, Aug 5, 2025</div>
+          </div>
+
+          <div class="info-right temp-block">
+            <img id="main-icon" src="./images/icon-sunny.svg" alt="weather icon" class="weather-icon">
+            <div class="temp-value" id="temp">20°</div>
+          </div>
+        </div>
+
+        <div class="weather-details" id="weather-details">
+          <div class="detail-card">
+            <div class="detail-title">Feels Like</div>
+            <div class="detail-value" id="feels-like">18°</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-title">Humidity</div>
+            <div class="detail-value" id="humidity">46%</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-title">Wind</div>
+            <div class="detail-value" id="wind">14 km/h</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-title">Precipitation</div>
+            <div class="detail-value" id="precip">0 mm</div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Daily forecast</h3>
+        <div id="daily-forecast" class="daily-forecast" aria-label="Daily forecast"></div>
+      </article>
+    </section>
+
+    <!-- Right column -->
+    <aside class="hourlyWeather" id="hourly-column">
+      <div class="hourly-card">
+        <div class="hourly-header">
+          <h4>Hourly forecast</h4>
+          <select id="day-select" aria-label="Select day for hourly forecast"></select>
+        </div>
+        <div id="hourly-list" class="hourly-list" role="list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
